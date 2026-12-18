@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A virtual stock market simulator and investment research lab.">
+  <title>StockLab — Market Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#" data-nav="trade"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Stock<span class="logo-accent">Lab</span><small>MARKET SIMULATOR</small></span></a>
+    <div class="nav-section">WORKSPACE</div>
+    <nav aria-label="Workspace">
+      <button data-nav="trade" class="nav active"><span class="nav-icon">▥</span> Trading desk</button>
+      <button data-nav="market" class="nav"><span class="nav-icon">⌕</span> Market explorer</button>
+      <button data-nav="portfolio" class="nav"><span class="nav-icon">◫</span> Portfolio</button>
+      <button data-nav="orders" class="nav"><span class="nav-icon">≡</span> Order history <span class="nav-count" id="orderCount">0</span></button>
+      <button data-nav="lab" class="nav"><span class="nav-icon">◈</span> Research lab</button>
+    </nav>
+    <div class="nav-section">SIMULATION</div>
+    <div class="side-control">
+      <label for="scenario">Market scenario</label>
+      <select id="scenario"><option value="balanced">Balanced market</option><option value="bull">Bull market</option><option value="bear">Bear market</option><option value="volatile">High volatility</option></select>
+      <p id="scenarioDesc"></p>
+    </div>
+    <div class="side-bottom">
+      <div class="practice"><span class="practice-icon">◎</span><div><strong>Paper trading</strong><small>No real money or orders</small></div></div>
+      <button class="side-link" id="helpBtn">? &nbsp; How it works</button>
+      <button class="side-link" id="resetBtn">↻ &nbsp; New simulation</button>
+    </div>
+  </aside>
+  <main id="content">
+    <header class="topbar">
+      <div class="mobile-brand">Stock<span class="logo-accent">Lab</span></div>
+      <div class="session"><span class="status-dot"></span><span>SIMULATED MARKET</span><span class="session-day" id="sessionDay">Session 1</span></div>
+      <div class="top-actions">
+        <div class="search-wrap"><label class="sr-only" for="search">Find a stock</label><input id="search" placeholder="Search stocks…" autocomplete="off"><span class="search-icon">⌕</span><div id="searchResults" class="search-results hidden" role="listbox"></div></div>
+        <button class="btn subtle" id="playBtn" title="Automatically advance one simulated session every 2 seconds">▶ <span>Auto</span></button>
+        <button class="btn green" id="advanceBtn">Next day <span aria-hidden="true">＋</span></button>
+      </div>
+    </header>
+    <div id="page" class="page" aria-live="off"></div>
+    <footer class="footer">StockLab uses fictional companies and generated prices for educational practice. It is not connected to a brokerage or live market.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog"><div class="modal" id="dialogContent"></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
